@@ -107,7 +107,8 @@ func (a *App) MinimizeOthers() {
 			strings.Contains(title, "leetcodeforcer") ||
 			className == "Shell_TrayWnd" ||
 			className == "WorkerW" ||
-			className == "Progman" // Optionally allow File Explorer if needed, but for now we are strict.
+			className == "Progman" ||
+			className == "cursor" // Optionally allow File Explorer if needed, but for now we are strict.
 
 		if !isSafe {
 			fmt.Printf("[FORCER] Minimizing window: \"%s\" (Class: %s)\n", title, className)
