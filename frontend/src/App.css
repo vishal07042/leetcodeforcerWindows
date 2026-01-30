@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap');
+
+:root {
+  --bg-color: #1b2636;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --primary: #ffa116;
+  --text-main: #ffffff;
+  --text-muted: #a1a1a1;
+  --success: #2cbb5d;
+  --danger: #ef4743;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  overflow: hidden;
+  user-select: none;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  padding: 2rem;
+}
+
+.logo {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  background: linear-gradient(90deg, #ffa116, #ffcb69);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(255, 161, 22, 0.3));
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s ease;
+}
+
+.card.locked {
+    border-color: rgba(239, 71, 67, 0.3);
+    box-shadow: 0 0 20px rgba(239, 71, 67, 0.1);
+}
+
+.card.unlocked {
+    border-color: rgba(44, 187, 93, 0.3);
+     box-shadow: 0 0 20px rgba(44, 187, 93, 0.1);
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 2rem;
+}
+
+.stats-display {
+    background: rgba(0,0,0,0.2);
+    padding: 1rem;
+    border-radius: 10px;
+    margin: 1.5rem 0;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+input {
+    width: 80%;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0,0,0,0.2);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #ffa116 0%, #ff7b00 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 161, 22, 0.4);
+}
+
+.primary-btn:hover {
+    box-shadow: 0 6px 20px rgba(255, 161, 22, 0.6);
+    transform: scale(1.05);
+}
+
+.pulse-btn {
+    animation: pulse-orange 2s infinite;
+}
+
+@keyframes pulse-orange {
+    0% { box-shadow: 0 0 0 0 rgba(255, 161, 22, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 161, 22, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 161, 22, 0); }
+}
+
+.secondary-btn {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.hint {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.container.locked {
+    /* When locked, we might want the background to be more alert-like */
+}
